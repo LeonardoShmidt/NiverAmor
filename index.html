@@ -313,18 +313,18 @@ iv=setInterval(tick,1000);tick();
 $("#skip").onclick=function(){clearInterval(iv);show("s-login")};
 
 // música
-var YID="2Vv-BfVoq4g",yt=null,ytReady=false,mwas=false;
+var YID="2Vv-BfVoq4g",MSTART=15,yt=null,ytReady=false,mwas=false;
 (function(){var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.async=true;document.head.appendChild(t)})();
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player("yt",{width:"100%",height:"210",videoId:YID,playerVars:{playsinline:1,rel:0,modestbranding:1,loop:1,playlist:YID},
+  yt=new YT.Player("yt",{width:"100%",height:"210",videoId:YID,playerVars:{playsinline:1,rel:0,modestbranding:1,start:MSTART},
     events:{onReady:function(){ytReady=true;$("#mus").setAttribute("data-ok","1")},
-      onStateChange:function(e){var on=e.data===1;$("#mus").classList.toggle("on",on);$("#mus").textContent=on?"🎵":"🔈"},
+      onStateChange:function(e){if(e.data===0){try{yt.seekTo(MSTART,true);yt.playVideo()}catch(x){}return}var on=e.data===1;$("#mus").classList.toggle("on",on);$("#mus").textContent=on?"🎵":"🔈"},
       onError:function(){ytReady=false;$("#msheet").classList.add("on")}}});
 };
 function mPlaying(){return ytReady&&yt&&yt.getPlayerState&&yt.getPlayerState()===1}
 function mStart(){if(!ytReady)return;try{yt.setVolume(70);yt.playVideo()}catch(e){}
   setTimeout(function(){if(!mPlaying())$("#mus").classList.add("hint")},1500)}
-function mFallback(){if(!$("#yt").querySelector||!document.querySelector("#msheet iframe")){$("#yt").outerHTML='<iframe src="https://www.youtube.com/embed/'+YID+'?playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}$("#msheet").classList.add("on")}
+function mFallback(){if(!$("#yt").querySelector||!document.querySelector("#msheet iframe")){$("#yt").outerHTML='<iframe src="https://www.youtube.com/embed/'+YID+'?playsinline=1&rel=0&start='+MSTART+'" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}$("#msheet").classList.add("on")}
 $("#mus").onclick=function(){$("#mus").classList.remove("hint");if(!ytReady){mFallback();return}
   if(mPlaying()){yt.pauseVideo();return}
   try{yt.playVideo()}catch(e){}
