@@ -76,10 +76,7 @@ input[type=text]:focus{border-color:var(--gold)}
 .chestw.open .gl,.chestw.open .bm,.chestw.open .in{opacity:1}
 .chestw.open .lid{transform:translateY(-26px) rotate(-7deg);transform-box:fill-box;transform-origin:center}
 .chestw .kk{animation:float 3s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
-.chestw .kk,.chestw .sh,.chestw .pl{transform-box:fill-box;transform-origin:center}
-.chestw.key .kk{animation:kin 1s ease-in-out forwards;animation-delay:calc(var(--i)*.55s)}
-.chestw.key .sh{animation:unl .35s ease-out forwards;animation-delay:calc(var(--i)*.55s + .6s)}
-.chestw.key .pl{animation:drp .45s ease-in forwards;animation-delay:calc(var(--i)*.55s + .95s)}
+.chestw.key .kk,.chestw.key .sh,.chestw.key .pl{animation:none}
 @keyframes kin{0%{transform:translateY(0) rotate(0);opacity:1}55%{transform:translateY(84px) rotate(0);opacity:1}80%{transform:translateY(84px) rotate(90deg);opacity:1}100%{transform:translateY(84px) rotate(90deg);opacity:0}}
 @keyframes unl{to{transform:translateY(-5px) rotate(-18deg)}}
 @keyframes drp{to{transform:scale(.4);opacity:0}}
@@ -426,6 +423,18 @@ $("#locks").innerHTML=lk;$("#kys").innerHTML=ks;
 var opened=false;
 $("#chest").onclick=function(){
   if(opened)return;opened=true;var c=$("#chest");c.classList.add("key");
+  var KK=document.querySelectorAll("#kys .kk"),SH=document.querySelectorAll("#locks .sh"),PL=document.querySelectorAll("#locks .pl"),t0=null;
+  function ez(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  function fr(ts){if(t0===null)t0=ts;var t=ts-t0,more=false;
+    X.forEach(function(x,i){var p=t-i*550;
+      var dy=84*ez(p/550),r=90*ez((p-550)/250),o=1-ez((p-800)/200);
+      KK[i].setAttribute("transform","translate(0,"+dy+") rotate("+r+" 0 -9)");KK[i].setAttribute("opacity",o);
+      SH[i].setAttribute("transform","translate(0,"+(-5*ez((p-600)/350))+")");
+      var q=ez((p-950)/450),sc=1-.6*q;
+      PL[i].setAttribute("transform","translate("+x+",131) scale("+sc+") translate("+(-x)+",-131)");PL[i].setAttribute("opacity",1-q);
+      if(p<1400)more=true});
+    if(more)requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);
   setTimeout(function(){c.classList.add("open")},3600);
   setTimeout(function(){confetti(90);
     $("#chtxt").textContent="Seu prêmio:";
